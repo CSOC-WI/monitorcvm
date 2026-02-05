@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # Frontend Service
+  frontend:
+    build:
+      context: .
+      args:
+        - VITE_USE_LOCAL_API=true
+        - VITE_API_BASE_URL=/api
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  # Backend Service (Node.js/Express)
+  backend:
+    ports:
+      - "3000:3000"
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: sh -c "npm install && npm run start"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/cve_guard
+    depends_on:
+      - mongodb
+
+  # Database Service
+  mongodb:
+    image: mongo:latest
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+
+volumes:
+  mongo-data:

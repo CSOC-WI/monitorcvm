@@ -1,0 +1,46 @@
+/* นำเข้าฟังก์ชันพื้นฐานของ Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ใช้ @layer base เพื่อกำหนดสไตล์พื้นฐานของ HTML Elements */
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html, body {
+    @apply m-0 p-0 min-h-screen bg-slate-50 text-slate-900;
+    /* แนะนำให้เอา display: flex ออกจาก body เพราะเราจัดการใน App.jsx แล้ว */
+    display: block; 
+    overflow-x: hidden;
+  }
+
+  /* ตั้งค่าให้ Root Div ของ React ขยายเต็มหน้าจอเสมอ */
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ปรับแต่ง Scrollbar ให้ดูทันสมัย (Optional) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+/* แก้ไขปัญหา Layout Shift ในบางเบราว์เซอร์ */
+* {
+  box-sizing: border-box;
+}
